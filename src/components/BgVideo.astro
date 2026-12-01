@@ -1,0 +1,90 @@
+---
+/**
+ * Background video layer.
+ * - A responsive <Picture> poster renders immediately (and is the LCP image for the hero).
+ * - The <video> has NO sources in HTML: main.ts attaches them after page load, choosing
+ *   the mobile or desktop rendition, and skipping video entirely on Save-Data,
+ *   very slow connections or prefers-reduced-motion. If autoplay is blocked the
+ *   poster simply stays visible.
+ * - Video fades in over the poster only once it actually plays.
+ * - A pause/play toggle satisfies WCAG 2.2.2 (moving content).
+ */
+import Picture from './Picture.astro';
+import type { Lang } from '../content/projects';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  src: string;      // base path without extension, e.g. /media/video/hero
+  poster: string;   // image key
+  lang: Lang;
+  priority?: boolean;
+  id: string;
+}
+const { src, poster, lang, priority = false, id } = Astro.props;
+const t = ui[lang];
+---
+
+<div class="bgv" data-bgvideo>
+  <Picture src={poster} alt="" sizes="100vw" priority={priority} class="bgv__poster" />
+  <video
+    class="bgv__video"
+    id={id}
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-hidden="true"
+    tabindex="-1"
+    disablepictureinpicture
+    data-src={src}
+  ></video>
+  <div class="bgv__overlay" aria-hidden="true"></div>
+</div>
+<button class="bgv-toggle on-dark" type="button" aria-controls={id} aria-pressed="false" data-video-toggle={id} hidden>
+  <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" fill="currentColor"/></svg>
+  <svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+  <span class="sr-only" data-label-pause>{t.pauseVideo}</span>
+  <span class="sr-only" data-label-play hidden>{t.playVideo}</span>
+</button>
+
+<style>
+  .bgv { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
+  .bgv :global(picture), .bgv :global(.bgv__poster), .bgv__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .bgv__video { opacity: 0; transition: opacity 1.2s var(--ease); }
+  .bgv__video.is-playing { opacity: 1; }
+  /* Readability overlay: soft top for the header, heavier bottom for the type. */
+  .bgv__overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgb(18 18 18 / 0.45) 0%, rgb(18 18 18 / 0) 22%),
+      linear-gradient(to top, rgb(18 18 18 / 0.72) 0%, rgb(18 18 18 / 0.25) 45%, rgb(18 18 18 / 0.15) 100%);
+  }
+  .bgv-toggle {
+    position: absolute;
+    z-index: 3;
+    right: var(--gutter);
+    bottom: var(--gutter);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    border: 1px solid rgb(245 245 245 / 0.5);
+    border-radius: 50%;
+    background: rgb(18 18 18 / 0.25);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background-color 0.3s, border-color 0.3s;
+  }
+  .bgv-toggle:hover { background: rgb(18 18 18 / 0.5); border-color: var(--paper); }
+  .bgv-toggle .i-play { display: none; }
+  .bgv-toggle[aria-pressed='true'] .i-play { display: block; }
+  .bgv-toggle[aria-pressed='true'] .i-pause { display: none; }
+</style>

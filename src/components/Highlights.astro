@@ -1,0 +1,113 @@
+---
+import Picture from './Picture.astro';
+import { featuredProjects, type Lang } from '../content/projects';
+import { ui, localePath } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const portfolio = localePath(lang, '/portfolio/');
+---
+
+<section id="highlights" class="highlights" aria-labelledby="highlights-title">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <p class="label"><span class="index-num">01</span> — {t.nav.highlights}</p>
+      <h2 id="highlights-title">{t.highlightsTitle}</h2>
+      <a class="section-head__action label link" href={portfolio}>{t.viewAll} <span class="arrow" aria-hidden="true">→</span></a>
+    </header>
+  </div>
+
+  <ol class="roster" role="list">
+    {featuredProjects.map((p, i) => (
+      <li class="roster__item" data-reveal style={`--i:${i}`}>
+        <a class="poster" href={`${portfolio}#${p.slug}`}>
+          <Picture
+            src={p.poster}
+            alt=""
+            ratio="2 / 3"
+            frameClass="poster__frame"
+            sizes="(min-width: 900px) 30vw, 78vw"
+          />
+          <div class="poster__meta">
+            <span class="label index-num poster__num" aria-hidden="true">0{i + 1}</span>
+            <h3 class="poster__title">{p.title[lang]}</h3>
+            <p class="poster__sub">{p.year} · {p.role[lang]}</p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .highlights { padding-block: var(--section); }
+
+  /* Mobile: horizontal scroll-snap carousel, next poster peeks in. */
+  .roster {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    padding-inline: var(--gutter);
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+  .roster::-webkit-scrollbar { display: none; }
+  .roster__item { scroll-snap-align: start; }
+
+  @media (min-width: 600px) {
+    .roster { grid-auto-columns: 46%; }
+  }
+  /* Desktop: 3 columns on the 12-col grid with a staggered middle poster. */
+  @media (min-width: 900px) {
+    .roster {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0 clamp(1rem, 2vw, 2.5rem);
+      max-width: var(--maxw);
+      margin-inline: auto;
+      overflow: visible;
+    }
+    .roster__item { grid-column: span 4; }
+    .roster__item:nth-child(2) { margin-top: clamp(3rem, 7vw, 7.5rem); }
+    .roster__item:nth-child(3) { margin-top: clamp(1.5rem, 4vw, 4rem); }
+  }
+  @media (min-width: 1400px) {
+    .roster__item:nth-child(1) { grid-column: 1 / span 4; }
+    .roster__item:nth-child(2) { grid-column: 5 / span 4; }
+    .roster__item:nth-child(3) { grid-column: 9 / span 4; }
+  }
+
+  .poster { display: block; }
+  .poster :global(.poster__frame img) {
+    transition: transform 1.2s var(--ease), filter 0.6s var(--ease);
+  }
+  .poster__meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.9rem;
+    padding-top: 1rem;
+  }
+  .poster__num { color: var(--muted); padding-top: 0.35em; grid-row: span 2; }
+  .poster__title {
+    font-size: var(--t-lg);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.6s var(--ease);
+    justify-self: start;
+    padding-bottom: 0.1em;
+  }
+  .poster__sub { font-size: var(--t-sm); color: var(--muted); margin-top: 0.35rem; }
+
+  @media (hover: hover) {
+    .poster:hover :global(.poster__frame img) { transform: scale(1.04); }
+    .poster:hover .poster__title { background-size: 100% 1px; }
+  }
+  .poster:focus-visible .poster__title { background-size: 100% 1px; }
+</style>

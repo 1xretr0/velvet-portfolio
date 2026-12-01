@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../content/site';
+---
+
+<Base lang="es" path="/" title={`404 — ${site.name}`} description="Página no encontrada / Page not found">
+  <section class="nf wrap">
+    <p class="label">404</p>
+    <h1>Fuera de cuadro.<br /><span>Out of frame.</span></h1>
+    <p><a class="link" href="/">Volver al inicio</a> · <a class="link" href="/en/">Back home</a></p>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 80svh; display: grid; align-content: center; gap: 2rem; padding-top: var(--header-h); }
+  .nf h1 { font-size: var(--t-2xl); }
+  .nf h1 span { color: var(--muted); }
+  .nf .label { color: var(--muted); }
+</style>

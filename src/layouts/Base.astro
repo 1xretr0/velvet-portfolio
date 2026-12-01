@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import type { Lang } from '../content/projects';
+import { site } from '../content/site';
+import { ui, localePath } from '../i18n/ui';
+import { imgSrcset } from '../lib/images';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Lightbox from '../components/Lightbox.astro';
+
+interface Props {
+  lang: Lang;
+  /** Language-neutral path of this page, e.g. '/' or '/portfolio/' */
+  path: string;
+  title: string;
+  description: string;
+  /** Image key to preload (LCP image). */
+  preload?: { key: string; sizes: string };
+  jsonLd?: object[];
+  headerTheme?: 'overlay' | 'solid';
+}
+
+const { lang, path, title, description, preload, jsonLd = [], headerTheme = 'solid' } = Astro.props;
+const t = ui[lang];
+const origin = site.url.replace(/\/$/, '');
+const canonical = origin + localePath(lang, path);
+const alt = { es: origin + localePath('es', path), en: origin + localePath('en', path) };
+const ogImage = `${origin}/og-image.jpg`;
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es-MX" href={alt.es} />
+    <link rel="alternate" hreflang="en" href={alt.en} />
+    <link rel="alternate" hreflang="x-default" href={alt.es} />
+    <meta name="theme-color" content="#f5f5f5" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    {preload && (
+      <link rel="preload" as="image" imagesrcset={imgSrcset(preload.key, 'avif')} imagesizes={preload.sizes} type="image/avif" fetchpriority="high" />
+    )}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} — ${site.role[lang]}`} />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_MX'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <Header lang={lang} path={path} theme={headerTheme} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} path={path} />
+    <Lightbox lang={lang} />
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+---
+/**
+ * One project on the Portfolio page. Rendered from src/content/projects.ts.
+ * Film projects with `video`: a facade (own thumbnail + play button). The Vimeo/YouTube
+ * iframe is only created when clicked, inside the shared lightbox.
+ * Photo projects with `gallery`: thumbnails that open the lightbox gallery.
+ */
+import Picture from './Picture.astro';
+import type { Lang, Project } from '../content/projects';
+import { ui } from '../i18n/ui';
+import { imgSrcset, img } from '../lib/images';
+
+interface Props { p: Project; lang: Lang; index: number }
+const { p, lang, index } = Astro.props;
+const t = ui[lang];
+const title = p.title[lang];
+const galleryData = (p.gallery ?? []).map((k) => ({
+  avif: imgSrcset(k, 'avif'),
+  webp: imgSrcset(k, 'webp'),
+  jpg: imgSrcset(k, 'jpg'),
+  w: img(k).widths.at(-1),
+  h: Math.round((img(k).h / img(k).w) * img(k).widths.at(-1)!),
+}));
+const flip = index % 2 === 1;
+---
+
+<article id={p.slug} class:list={['entry', { 'entry--flip': flip }]} aria-labelledby={`${p.slug}-title`} data-reveal>
+  <div class="entry__media">
+    {p.video && p.still ? (
+      <button
+        class="facade"
+        type="button"
+        data-video-provider={p.video.provider}
+        data-video-id={p.video.id}
+        data-video-title={title}
+      >
+        <Picture src={p.still} alt="" ratio="16 / 9" sizes="(min-width: 900px) 58vw, 100vw" />
+        <span class="facade__play" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16"><path d="M5 3v10l8-5z" fill="currentColor"/></svg>
+        </span>
+        <span class="facade__label label">{t.play}<span class="sr-only">: {t.playTrailer} {title}</span></span>
+      </button>
+    ) : p.gallery?.length ? (
+      <ul class="gallery" role="list" data-gallery={JSON.stringify(galleryData)} data-gallery-title={title}>
+        {p.gallery.map((k, i) => (
+          <li class:list={['gallery__item', `gallery__item--${i}`]}>
+            <button class="gallery__btn" type="button" data-gallery-index={i}>
+              <Picture src={k} alt="" ratio={i === 0 ? '3 / 2' : '4 / 5'} sizes={i === 0 ? '(min-width: 900px) 58vw, 100vw' : '(min-width: 900px) 29vw, 50vw'} />
+              <span class="sr-only">{t.openImage} {i + 1} — {title}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <Picture src={p.poster} alt="" ratio="2 / 3" sizes="(min-width: 900px) 30vw, 80vw" />
+    )}
+  </div>
+
+  <div class="entry__info">
+    <p class="label entry__num index-num">{String(index + 1).padStart(2, '0')}</p>
+    <h3 id={`${p.slug}-title`} class="entry__title">{title}</h3>
+    {p.format && <p class="entry__format">{p.format[lang]}</p>}
+    <p class="entry__synopsis">{p.synopsis[lang]}</p>
+    <dl class="entry__meta">
+      <div><dt class="label">{t.year}</dt><dd>{p.year}</dd></div>
+      <div><dt class="label">{t.role}</dt><dd>{p.role[lang]}</dd></div>
+      {p.credits?.map((c) => <div><dt class="label">{c.label[lang]}</dt><dd>{c.value}</dd></div>)}
+      {p.screenings && <div><dt class="label">{t.screenings}</dt><dd>{p.screenings}</dd></div>}
+    </dl>
+  </div>
+</article>
+
+<style>
+  .entry {
+    display: grid;
+    gap: 1.75rem;
+    padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: calc(var(--header-h) + 4rem);
+  }
+  .entry:target .entry__title { text-decoration: underline; text-decoration-color: var(--brick); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  @media (min-width: 900px) {
+    .entry { grid-template-columns: repeat(12, 1fr); gap: 0 clamp(1rem, 2vw, 2.5rem); align-items: start; }
+    .entry__media { grid-column: 1 / span 7; }
+    .entry__info { grid-column: 9 / span 4; position: sticky; top: calc(var(--header-h) + 5rem); }
+    .entry--flip .entry__media { grid-column: 6 / span 7; grid-row: 1; }
+    .entry--flip .entry__info { grid-column: 1 / span 4; grid-row: 1; }
+  }
+
+  .entry__num { color: var(--muted); margin-bottom: 1rem; }
+  .entry__title { font-size: var(--t-xl); letter-spacing: -0.035em; line-height: 1.02; }
+  .entry__format { margin-top: 0.75rem; font-size: var(--t-sm); color: var(--muted); }
+  .entry__synopsis { margin-top: 1.5rem; max-width: 48ch; }
+  .entry__meta { margin-top: 2rem; font-size: var(--t-sm); }
+  .entry__meta > div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--rule);
+  }
+  .entry__meta dt { color: var(--muted); padding-top: 0.15em; }
+
+  /* Facade */
+  .facade { position: relative; display: block; width: 100%; color: var(--paper); text-align: left; }
+  .facade :global(img) { transition: transform 1.2s var(--ease), filter 0.6s; }
+  .facade::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(18 18 18 / 0.5), transparent 50%);
+    pointer-events: none;
+  }
+  .facade__play {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    width: clamp(3.5rem, 3rem + 2vw, 5rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgb(245 245 245 / 0.92);
+    color: var(--ink);
+    transition: transform 0.6s var(--ease), background-color 0.3s;
+  }
+  .facade__play svg { margin-left: 3px; }
+  .facade__label { position: absolute; z-index: 1; left: 1.25rem; bottom: 1.1rem; }
+  @media (hover: hover) {
+    .facade:hover :global(img) { transform: scale(1.03); }
+    .facade:hover .facade__play { transform: scale(1.08); background: var(--paper); }
+  }
+  .facade:focus-visible { outline-offset: 4px; }
+
+  /* Gallery: one wide frame + two portrait frames */
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.5rem, 1vw, 1rem); }
+  .gallery__item--0 { grid-column: 1 / -1; }
+  .gallery__btn { display: block; width: 100%; cursor: zoom-in; }
+  .gallery__btn :global(img) { transition: transform 1.2s var(--ease); }
+  @media (hover: hover) { .gallery__btn:hover :global(img) { transform: scale(1.03); } }
+</style>

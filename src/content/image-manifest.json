@@ -1,0 +1,234 @@
+{
+  "about-poster": {
+    "w": 2400,
+    "h": 1350,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAwCdASoYAA0APu1iqk4ppaQiMAgBMB2JZwC7ACFdCDpQRUA+6kAA/ujb2imNFdMulFYUz8+ynVKrttqQAA=="
+  },
+  "agua-de-sal-poster": {
+    "w": 1200,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQAwCdASoYACQAPt1Yok2opSMiNUgBEBuJaQAABvsTQ2CF9yQAAP4193ccv3e93y7pqbZOooAB2Gb+lA4fzqktSOmwpKG/lncuXbdzNV/alwdPMgUJAugA"
+  },
+  "agua-de-sal-still": {
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+    ],
+    "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAwCdASoYAA4APu1mqk2ppaQiMAgBMB2JZQC/OBg77QtLxMbAAAD+bZNc+WYnb0poPCh/znSAAA=="
+  },
+  "cuerpos-de-luz-1": {
+    "w": 2000,
+    "h": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2000
+    ],
+    "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JZQCw7BntxjRpA/SaDgD+40T/HIPG7gQbU9LsPSdHMZptp2iQAA=="
+  },
+  "cuerpos-de-luz-2": {
+    "w": 1333,
+    "h": 2000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1333
+    ],
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwBACdASoYACQAPuVkp02/piOiMBqtU/AciWkAzNAWHtiyrDABythEkAf9qTjtTAAA/ujb1FvyuUGr5lviTrZI6X3f/IwNT6jTj6UoGjqJ3XTYg20EUsIUEAQhQAAA"
+  },
+  "cuerpos-de-luz-3": {
+    "w": 1600,
+    "h": 2000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQBACdASoYAB4APu1oqk+pqqOiMBgIAVAdiWdmqVlbh1cXuNhVmFfmy80AAP7r6P8bsAUWPpmsvVxnNEsqclGOJ8hKUO34v8Qp4fZZPAAAAA=="
+  },
+  "cuerpos-de-luz-poster": {
+    "w": 1200,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABwBACdASoYACQAPu1iqE2/paOmKq378B2JZwDJTBBPAK+vAL27GAGIS2WIAAD+2U1q1KhoOtqbvFIxF0E0Es0JZdfINyodYv3zQQ2RS4RJWWZ64gOhNdOAAAA="
+  },
+  "hero-poster": {
+    "w": 2400,
+    "h": 1350,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoYAA0APu1kqU2ppaOiMAgBMB2JZQDCgCzbXF6AAP7kZ+Poa/zCcDQ/GkGYzEUKxiitGawZbbBAAA=="
+  },
+  "la-casa-del-viento-poster": {
+    "w": 1200,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBQCdASoYACQAPulepU2zJSeiMBqtUmAdCWcAynhdVwY4fAFA+kDj1BTr17Ks+OQAAPGsfgL/jnsAquCtgCt2o3m3dgksNze8M3LUgv8MsbQz9aqgJud++2Hp2FTtgAA="
+  },
+  "la-casa-del-viento-still": {
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+    ],
+    "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACQAwCdASoYAA4APu1mq04ppaQiMAgBMB2JZQAAWjBc3P4bhjEAAPjMd7RXerGvt2rw559s+yijVcU3UYAAAA=="
+  },
+  "lo-que-queda-poster": {
+    "w": 1200,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwBACdASoYACQAPu1aqE4/pKOiNVgIA/AdiWcAyFwWYuXEp0ktKNkpj473AAD+uV73TXlwLCSfENRWGAuaoZqGKHDNSQy9pHBrM319m9cFEucH1AA="
+  },
+  "lo-que-queda-still": {
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+    ],
+    "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACQAwCdASoYAA4APu1qrU8ppiQiMAgBMB2JZQC7AB1afdsGkkHIAPGXt2jEJtQoJlXXZIIamCwzc3/0aiO3lAAA"
+  },
+  "mercado-sonoro-poster": {
+    "w": 1200,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwBACdASoYACQAPuFapk2oriOiNVv4AcAcCWcAAFHlfMl2E2V8haKtFMWjLK4AAP4UFzfbGa3qbvHwo1XNJSXZXYGO29NB4tecPzVg0dW3fa1THMb/AAAA"
+  },
+  "mercado-sonoro-still": {
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+    ],
+    "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACQAwCdASoYAA4APu1iqk2ppaQiMAgBMB2JYwCdAA60YORVafCAAPpbO3vxThSzgsqwYbkZwTo742Uv7ZZUAA=="
+  },
+  "norte-quieto-1": {
+    "w": 2000,
+    "h": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2000
+    ],
+    "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZQCw7Bg6qlZvxmywAP434+Yr2NFjiC95a4lzFb6Kbea3Edv1iAAA"
+  },
+  "norte-quieto-2": {
+    "w": 1333,
+    "h": 2000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1333
+    ],
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoYACQAPuFepE2opSOiMA1REBwJaQDNwBiwEQp4HCchbj70PgAA/txplDWeKBa14gEgESws2MxlR99lusU7pGJ3lcUFeiiIR0bWgogP+aYc0wzmUAAAAA=="
+  },
+  "norte-quieto-3": {
+    "w": 1600,
+    "h": 2000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQBACdASoYAB4APu1mqU2zpaQiMAgCcB2JZwDE2CFdCX+N8TqM8o9Mm7wQlgwwAAD+6+0fZCn7NC1Naui04CdOrQ9XU68w4F1vKMwiBn9AAA=="
+  },
+  "norte-quieto-poster": {
+    "w": 1200,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASoYACQAPuVUpU2/pCOiNVv4A/AciWcAzNArYcdMlgcAAP7bCi+cXjvG4+Y7hxqLlUY5yE2/cNZATn6dDGST58B/GybUD6vXauEni8w2rA2DFE6v0BXYAA=="
+  },
+  "portrait": {
+    "w": 1200,
+    "h": 1500,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYAB4APu1sq06ppqOiMBgIATAdiWcAwoAVojDcgsJOgAD+5kaNueF/aYwmrx28vkl8DL7X0fI1/2Uj4TLA9YZTtFZ6368SJ6wdQeDQAAA="
+  },
+  "split-film": {
+    "w": 1600,
+    "h": 2000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwBQCdASoYAB4APu1erE2ppSSiMBgMATAdiWcAuwAQ8MEvKdJjI7j2tH60tXqCnu3wgAD+4w7MuQp+8xiakTJwFHZe/QCPQy8SiFQ3Yk/3vysEwAA="
+  },
+  "split-photography": {
+    "w": 1600,
+    "h": 2000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoYAB4APu1orE4ppiSiMAgBMB2JZwDKtCHQmoT1l5AW8lowTAD+yxoY+HjcIEoLJqZwX34g8ssp4HaWdJ+8EaYUFjc7OqAKE4AAAA=="
+  }
+}

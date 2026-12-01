@@ -1,0 +1,49 @@
+---
+/**
+ * Responsive <picture> from the generated image manifest.
+ * `src` is the image KEY (file name in assets/originals without extension).
+ * Output: AVIF + WebP + JPEG srcsets, intrinsic width/height (no CLS), lazy by default.
+ * With `ratio`, the picture is wrapped in a fixed-aspect .frame showing a blurred LQIP while loading.
+ */
+import { img } from '../lib/images';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes: string;
+  priority?: boolean;
+  class?: string;
+  ratio?: string; // CSS aspect-ratio, e.g. "2 / 3"
+  frameClass?: string;
+}
+
+const { src, alt, sizes, priority = false, ratio, frameClass = '', class: cls = '' } = Astro.props;
+const e = img(src);
+const base = `/media/img/${src}`;
+const set = (ext: string) => e.widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+const maxW = e.widths.at(-1)!;
+const fallbackW = e.widths.find((w) => w >= 1200) ?? maxW;
+const Wrap = ratio ? 'div' : Fragment;
+const wrapProps = ratio
+  ? { class: ['frame', frameClass].filter(Boolean).join(' '), style: `aspect-ratio:${ratio};background-image:url(${e.lqip})` }
+  : {};
+---
+
+<Wrap {...wrapProps}>
+  <picture>
+    <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+    <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+    <img
+      src={`${base}-${fallbackW}.jpg`}
+      srcset={set('jpg')}
+      sizes={sizes}
+      width={maxW}
+      height={Math.round((e.h / e.w) * maxW)}
+      alt={alt}
+      class={cls || undefined}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={priority ? 'high' : undefined}
+    />
+  </picture>
+</Wrap>

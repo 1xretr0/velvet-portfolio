@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Highlights from './Highlights.astro';
+import PortfolioSplit from './PortfolioSplit.astro';
+import About from './About.astro';
+import type { Lang } from '../content/projects';
+import { site } from '../content/site';
+import { localePath } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const origin = site.url.replace(/\/$/, '');
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${origin}/#person`,
+  name: site.name,
+  jobTitle: site.role[lang],
+  description: site.description[lang],
+  url: origin + localePath(lang, '/'),
+  email: `mailto:${site.email}`,
+  image: `${origin}/og-image.jpg`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Ciudad de México', addressCountry: 'MX' },
+  knowsAbout: ['Cinematography', 'Film production', 'Photography'],
+  sameAs: site.socials.map((s) => s.url),
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: origin + '/',
+  inLanguage: ['es-MX', 'en'],
+  author: { '@id': `${origin}/#person` },
+};
+---
+
+<Base
+  lang={lang}
+  path="/"
+  title={`${site.name} — ${site.role[lang]}`}
+  description={site.description[lang]}
+  preload={{ key: site.hero.poster, sizes: '100vw' }}
+  jsonLd={[person, website]}
+  headerTheme="overlay"
+>
+  <div id="top"></div>
+  <Hero lang={lang} />
+  <Highlights lang={lang} />
+  <PortfolioSplit lang={lang} />
+  <About lang={lang} />
+</Base>

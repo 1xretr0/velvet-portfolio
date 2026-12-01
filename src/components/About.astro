@@ -1,0 +1,163 @@
+---
+/**
+ * About: background video + quote. The quote is a disclosure button that reveals
+ * the bio panel (portrait, paragraphs, short CV). Without JS the panel is simply open.
+ */
+import BgVideo from './BgVideo.astro';
+import Picture from './Picture.astro';
+import type { Lang } from '../content/projects';
+import { site } from '../content/site';
+import { ui } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const a = site.about;
+---
+
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="about__stage on-dark">
+    <BgVideo id="about-video" src={a.video} poster={a.poster} lang={lang} />
+    <div class="about__quote-wrap wrap">
+      <h2 id="about-title" class="label about__kicker"><span class="index-num">03</span> — {t.nav.about}</h2>
+      <button class="about__trigger" type="button" aria-expanded="false" aria-controls="about-panel" data-disclosure>
+        <blockquote class="about__quote">
+          <p>“{a.quote[lang]}”</p>
+        </blockquote>
+        <span class="about__cta label">
+          <span class="about__plus" aria-hidden="true"></span>
+          <span data-when="closed">{t.aboutMore}</span>
+          <span data-when="open">{t.aboutLess}</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="about__panel" id="about-panel" data-disclosure-panel>
+    <div class="about__panel-inner">
+      <div class="about__body wrap">
+        <Picture src={a.portrait} alt={`${site.name}`} ratio="4 / 5" frameClass="about__portrait" sizes="(min-width: 900px) 28vw, 70vw" />
+        <div class="about__text">
+          {a.bio[lang].map((p) => <p>{p}</p>)}
+          <dl class="about__cv">
+            {a.cv.map((row) => (
+              <div>
+                <dt class="label">{row.label[lang]}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__stage {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    isolation: isolate;
+  }
+  .about__stage :global(.bgv__overlay) {
+    background: radial-gradient(ellipse at center, rgb(18 18 18 / 0.55), rgb(18 18 18 / 0.35) 70%), rgb(18 18 18 / 0.15);
+  }
+  .about__quote-wrap {
+    position: relative;
+    z-index: 2;
+    padding-block: calc(var(--header-h) + 2rem) 6rem;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  .about__kicker {
+    font-family: var(--f-body);
+    letter-spacing: 0.16em;
+    color: rgb(245 245 245 / 0.82);
+    margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .about__trigger {
+    display: grid;
+    justify-items: center;
+    gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    max-width: min(100%, 14em);
+    font-size: var(--t-2xl);
+    color: inherit;
+    text-align: inherit;
+  }
+  @media (min-width: 900px) { .about__trigger { max-width: 16em; } }
+  .about__quote p {
+    font-family: var(--f-display);
+    font-size: 1em;
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .about__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: var(--t-xs);
+    padding: 0.85rem 1.4rem;
+    border: 1px solid rgb(245 245 245 / 0.55);
+    border-radius: 999px;
+    transition: background-color 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s;
+  }
+  .about__trigger:hover .about__cta { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .about__plus { position: relative; width: 10px; height: 10px; }
+  .about__plus::before, .about__plus::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.5s var(--ease);
+  }
+  .about__plus::after { transform: rotate(90deg); }
+  .about__trigger[aria-expanded='true'] .about__plus::after { transform: rotate(0deg); }
+  .about__trigger [data-when='open'] { display: none; }
+  .about__trigger[aria-expanded='true'] [data-when='open'] { display: inline; }
+  .about__trigger[aria-expanded='true'] [data-when='closed'] { display: none; }
+
+  /* Panel: animated with grid-template-rows (no height measuring). Open without JS. */
+  .about__panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    background: var(--bone);
+    transition: grid-template-rows 0.9s var(--ease);
+  }
+  :global(.js) .about__panel:not(.is-open) { grid-template-rows: 0fr; }
+  .about__panel-inner { overflow: hidden; min-height: 0; }
+  :global(.js) .about__panel:not(.is-open) .about__panel-inner { visibility: hidden; transition: visibility 0s 0.9s; }
+
+  .about__body {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: var(--section);
+  }
+  .about__body :global(.about__portrait) { max-width: 22rem; }
+  .about__text { display: grid; gap: 1.25rem; max-width: 62ch; font-size: var(--t-lg); line-height: 1.5; }
+  .about__text > p:first-child::first-line { font-weight: 500; }
+  .about__cv { display: grid; gap: 0; margin-top: 1.5rem; font-size: var(--t-base); }
+  .about__cv > div {
+    display: grid;
+    gap: 0.25rem 2rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .about__cv dt { color: var(--muted); padding-top: 0.2em; }
+  @media (min-width: 600px) {
+    .about__cv > div { grid-template-columns: 10rem 1fr; }
+  }
+  @media (min-width: 900px) {
+    .about__body { grid-template-columns: repeat(12, 1fr); gap: 0 clamp(1rem, 2vw, 2.5rem); align-items: start; }
+    .about__body :global(.about__portrait) { grid-column: 1 / span 4; max-width: none; }
+    .about__text { grid-column: 6 / span 6; }
+  }
+</style>
