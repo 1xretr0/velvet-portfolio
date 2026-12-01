@@ -157,20 +157,6 @@ function initBgVideos() {
 if (document.readyState === 'complete') initBgVideos();
 else window.addEventListener('load', () => initBgVideos(), { once: true });
 
-/* ---------------------------------------------------------------- About disclosure */
-$$<HTMLButtonElement>('[data-disclosure]').forEach((btn) => {
-  const panel = document.getElementById(btn.getAttribute('aria-controls')!)!;
-  btn.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', String(open));
-    panel.classList.toggle('is-open', open);
-    if (open) {
-      const scroll = () => scrollToEl(panel);
-      reduceMotion.matches ? scroll() : setTimeout(scroll, 250);
-    }
-  });
-});
-
 /* ---------------------------------------------------------------- Lightbox (video facade + gallery) */
 const dialog = $<HTMLDialogElement>('[data-lightbox]');
 if (dialog) {

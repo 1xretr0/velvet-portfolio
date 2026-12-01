@@ -1,7 +1,7 @@
 ---
 /**
- * About: background video + quote. The quote is a disclosure button that reveals
- * the bio panel (portrait, paragraphs, short CV). Without JS the panel is simply open.
+ * About: background video + quote, then the always-visible bio (portrait, paragraphs, short CV).
+ * The CTA is a plain in-page link that scrolls down to the bio (smooth via Lenis, native without JS).
  */
 import BgVideo from './BgVideo.astro';
 import Picture from './Picture.astro';
@@ -20,34 +20,31 @@ const a = site.about;
     <BgVideo id="about-video" src={a.video} poster={a.poster} lang={lang} />
     <div class="about__quote-wrap wrap">
       <h2 id="about-title" class="label about__kicker"><span class="index-num">03</span> — {t.nav.about}</h2>
-      <button class="about__trigger" type="button" aria-expanded="false" aria-controls="about-panel" data-disclosure>
+      <div class="about__trigger">
         <blockquote class="about__quote">
           <p>“{a.quote[lang]}”</p>
         </blockquote>
-        <span class="about__cta label">
-          <span class="about__plus" aria-hidden="true"></span>
-          <span data-when="closed">{t.aboutMore}</span>
-          <span data-when="open">{t.aboutLess}</span>
-        </span>
-      </button>
+        <a class="about__cta label" href="#about-bio">
+          <span>{t.aboutMore}</span>
+          <span class="about__down arrow-down" aria-hidden="true">↓</span>
+        </a>
+      </div>
     </div>
   </div>
 
-  <div class="about__panel" id="about-panel" data-disclosure-panel>
-    <div class="about__panel-inner">
-      <div class="about__body wrap">
-        <Picture src={a.portrait} alt={`${site.name}`} ratio="4 / 5" frameClass="about__portrait" sizes="(min-width: 900px) 28vw, 70vw" />
-        <div class="about__text">
-          {a.bio[lang].map((p) => <p>{p}</p>)}
-          <dl class="about__cv">
-            {a.cv.map((row) => (
-              <div>
-                <dt class="label">{row.label[lang]}</dt>
-                <dd>{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+  <div class="about__panel" id="about-bio">
+    <div class="about__body wrap">
+      <Picture src={a.portrait} alt={`${site.name}`} ratio="4 / 5" frameClass="about__portrait" sizes="(min-width: 900px) 28vw, 70vw" />
+      <div class="about__text">
+        {a.bio[lang].map((p) => <p>{p}</p>)}
+        <dl class="about__cv">
+          {a.cv.map((row) => (
+            <div>
+              <dt class="label">{row.label[lang]}</dt>
+              <dd>{row.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
   </div>
@@ -109,32 +106,11 @@ const a = site.about;
     border-radius: 999px;
     transition: background-color 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s;
   }
-  .about__trigger:hover .about__cta { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-  .about__plus { position: relative; width: 10px; height: 10px; }
-  .about__plus::before, .about__plus::after {
-    content: '';
-    position: absolute;
-    inset: 50% 0 auto;
-    height: 1px;
-    background: currentColor;
-    transition: transform 0.5s var(--ease);
-  }
-  .about__plus::after { transform: rotate(90deg); }
-  .about__trigger[aria-expanded='true'] .about__plus::after { transform: rotate(0deg); }
-  .about__trigger [data-when='open'] { display: none; }
-  .about__trigger[aria-expanded='true'] [data-when='open'] { display: inline; }
-  .about__trigger[aria-expanded='true'] [data-when='closed'] { display: none; }
+  .about__cta:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .about__down { display: inline-block; transition: transform 0.4s var(--ease); }
+  @media (hover: hover) { .about__cta:hover .about__down { transform: translateY(0.25em); } }
 
-  /* Panel: animated with grid-template-rows (no height measuring). Open without JS. */
-  .about__panel {
-    display: grid;
-    grid-template-rows: 1fr;
-    background: var(--bone);
-    transition: grid-template-rows 0.9s var(--ease);
-  }
-  :global(.js) .about__panel:not(.is-open) { grid-template-rows: 0fr; }
-  .about__panel-inner { overflow: hidden; min-height: 0; }
-  :global(.js) .about__panel:not(.is-open) .about__panel-inner { visibility: hidden; transition: visibility 0s 0.9s; }
+  .about__panel { background: var(--bone); }
 
   .about__body {
     display: grid;
