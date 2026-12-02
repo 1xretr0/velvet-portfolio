@@ -24,11 +24,31 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="footer__cta">
       <p class="label footer__kicker"><span class="index-num">04</span> — {t.nav.contact}</p>
-      <h2 id="contact-title" class="footer__title">{t.contactTitle}</h2>
-      <p class="footer__lead">{t.contactLead}</p>
-      <a class="footer__email" href={`mailto:${site.email}`}>
-        <span class="link">{site.email}</span> <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <div class="footer__intro">
+        <h2 id="contact-title" class="footer__title">{t.contactTitle}</h2>
+        <p class="footer__lead">{t.contactLead}</p>
+      </div>
+
+      <!-- Email and socials carry equal weight: one row each. -->
+      <ul class="footer__contacts" role="list">
+        <li>
+          <a class="contact-row" href={`mailto:${site.email}`}>
+            <span class="label contact-row__label">Email</span>
+            <span class="contact-row__value">{site.email}</span>
+            <span class="contact-row__arrow arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        {site.socials.map((s) => (
+          <li>
+            <a class="contact-row" href={s.url} rel="me noopener" target="_blank">
+              <span class="label contact-row__label">{s.label}</span>
+              <span class="contact-row__value">{s.handle}</span>
+              <span class="contact-row__arrow arrow" aria-hidden="true">↗</span>
+              <span class="sr-only">({lang === 'es' ? 'abre en una pestaña nueva' : 'opens in a new tab'})</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
 
     <div class="footer__cols">
@@ -40,20 +60,6 @@ const year = new Date().getFullYear();
           ))}
         </ul>
       </nav>
-      <div>
-        <h3 class="label footer__h">{t.elsewhere}</h3>
-        <ul role="list">
-          {site.socials.map((s) => (
-            <li>
-              <a class="footer__link" href={s.url} rel="me noopener" target="_blank">
-                {s.label} <span class="arrow" aria-hidden="true">↗</span>
-                <span class="sr-only">({lang === 'es' ? 'abre en una pestaña nueva' : 'opens in a new tab'})</span>
-              </a>
-            </li>
-          ))}
-          <li><a class="footer__link" href={`mailto:${site.email}`}>Email</a></li>
-        </ul>
-      </div>
       <div>
         <h3 class="label footer__h">{t.basedIn}</h3>
         <p class="footer__plain">{site.location[lang]}</p>
@@ -81,15 +87,38 @@ const year = new Date().getFullYear();
   .footer__kicker { color: var(--muted-dark); margin-bottom: 1.5rem; }
   .footer__title { font-size: var(--t-2xl); letter-spacing: -0.045em; }
   .footer__lead { color: var(--muted-dark); max-width: 38ch; margin-top: 1.25rem; }
-  .footer__email {
-    display: inline-flex;
-    gap: 0.6em;
-    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  .footer__cta { display: grid; gap: 0; }
+  .footer__intro { margin-bottom: clamp(2.5rem, 2rem + 3vw, 4rem); }
+  .footer .footer__contacts { display: grid; gap: 0; border-bottom: 1px solid var(--rule-dark); }
+  .contact-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'label arrow' 'value arrow';
+    align-items: center;
+    gap: 0.35rem 1rem;
+    padding-block: clamp(1.25rem, 1rem + 1vw, 2rem);
+    border-top: 1px solid var(--rule-dark);
+    transition: padding 0.5s var(--ease), color 0.3s;
+  }
+  .contact-row__label { grid-area: label; color: var(--muted-dark); }
+  .contact-row__value {
+    grid-area: value;
     font-family: var(--f-display);
-    font-size: clamp(1.3rem, 0.9rem + 2.4vw, 3rem);
+    font-size: clamp(1.3rem, 0.9rem + 2vw, 2.5rem);
     letter-spacing: -0.03em;
-    line-height: 1.2;
+    line-height: 1.15;
     overflow-wrap: anywhere;
+  }
+  .contact-row__arrow { grid-area: arrow; font-size: clamp(1.25rem, 1rem + 1vw, 2rem); }
+  @media (hover: hover) {
+    .contact-row:hover { padding-inline: 0.75rem; }
+    .contact-row:hover .contact-row__arrow { transform: translateX(0.2em); }
+  }
+  @media (min-width: 900px) {
+    .footer__cta { grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2.5rem); align-items: start; }
+    .footer__kicker { grid-column: 1 / -1; }
+    .footer__intro { grid-column: 1 / span 5; margin-bottom: 0; }
+    .footer .footer__contacts { grid-column: 7 / -1; }
   }
   .footer__cols {
     display: grid;
@@ -98,12 +127,11 @@ const year = new Date().getFullYear();
     padding-top: 2rem;
     border-top: 1px solid var(--rule-dark);
   }
-  @media (min-width: 600px) { .footer__cols { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 600px) { .footer__cols { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 900px) {
     .footer__cols { grid-template-columns: repeat(12, 1fr); gap: 2rem; }
     .footer__cols > :nth-child(1) { grid-column: 1 / span 4; }
-    .footer__cols > :nth-child(2) { grid-column: 6 / span 3; }
-    .footer__cols > :nth-child(3) { grid-column: 10 / span 3; }
+    .footer__cols > :nth-child(2) { grid-column: 10 / span 3; }
   }
   .footer__h { color: var(--muted-dark); margin-bottom: 1rem; font-weight: 500; }
   .footer ul { display: grid; gap: 0.15rem; }
