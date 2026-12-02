@@ -33,6 +33,29 @@
     ],
     "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAwCdASoYAA4APu1mqk2ppaQiMAgBMB2JZQC/OBg77QtLxMbAAAD+bZNc+WYnb0poPCh/znSAAA=="
   },
+  "caeruleus-poster": {
+    "w": 1728,
+    "h": 2304,
+    "widths": [
+      480,
+      800,
+      1200,
+      1728
+    ],
+    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQBQCdASoYACAAPtlgpk2oJiOiN/qoAQAbCWUAC/RDs3RugdFvrALVGPhj2FejSDlmoQjWvy4AAP2UsQT0limmHmerMKHv/XlXY+PxFbdHRr0KfyzZqwv5EWM/c5mLc4CDjp3p5w0o6sT+9+XeLWhLoll3StKktVx8yuCKkDdGT3ZMd9Cz7DjsP1WL1+uDLMYdqFxp8a1lNXXxDewk8qvR7/C/QAAA"
+  },
+  "caeruleus-still": {
+    "w": 5120,
+    "h": 2880,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAgCdASoYAA4AA4BaJZgCdMoAGqBWUCKyjIAA/szigRMGThDQIihoauYK6Y5qrOhpozmlSjlhTY1MAQGvYHqrTIsLzZQA"
+  },
   "cuerpos-de-luz-1": {
     "w": 2000,
     "h": 1333,
@@ -76,6 +99,40 @@
       1200
     ],
     "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABwBACdASoYACQAPu1iqE2/paOmKq378B2JZwDJTBBPAK+vAL27GAGIS2WIAAD+2U1q1KhoOtqbvFIxF0E0Es0JZdfINyodYv3zQQ2RS4RJWWZ64gOhNdOAAAA="
+  },
+  "draft-portrait": {
+    "w": 1200,
+    "h": 1500,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYAB4APu1sq06ppqOiMBgIATAdiWcAwoAVojDcgsJOgAD+5kaNueF/aYwmrx28vkl8DL7X0fI1/2Uj4TLA9YZTtFZ6368SJ6wdQeDQAAA="
+  },
+  "esto-no-es-el-mar-still": {
+    "w": 2048,
+    "h": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2048
+    ],
+    "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoYABIAPu1mqk2ppaQiMAgBMB2JZQAAW9FejylRjnt5wmBnAAD+y7Jh7nFYCbatBRN/2yKJzQh+fO+npr+sy2tGZWLU1HdJfjTfAAAA"
+  },
+  "fragmentos-still": {
+    "w": 5120,
+    "h": 2880,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoYAA4APu1iqk4ppaQiMAgBMB2JZQDDNCBvcnmo2b+sWAD+UoSVo9rVaQJqYajFIyIBVjbVPylZCFTl2DgQG8b6vd8d8dqgAAA="
   },
   "hero-poster": {
     "w": 2400,
@@ -199,15 +256,27 @@
     ],
     "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASoYACQAPuVUpU2/pCOiNVv4A/AciWcAzNArYcdMlgcAAP7bCi+cXjvG4+Y7hxqLlUY5yE2/cNZATn6dDGST58B/GybUD6vXauEni8w2rA2DFE6v0BXYAA=="
   },
-  "portrait": {
-    "w": 1200,
-    "h": 1500,
+  "ny-still": {
+    "w": 5120,
+    "h": 2880,
     "widths": [
       480,
       800,
-      1200
+      1200,
+      1800,
+      2400
     ],
-    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYAB4APu1sq06ppqOiMBgIATAdiWcAwoAVojDcgsJOgAD+5kaNueF/aYwmrx28vkl8DL7X0fI1/2Uj4TLA9YZTtFZ6368SJ6wdQeDQAAA="
+    "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoYAA4APu1kqU2ppaQiMAgBMB2JQBOl0AubAK9+ebZS+xAA8M93qtMwaEsXaD/6b/QQmbPCLo9OvI3L0vgjQcof5Ym1EKPLMAA="
+  },
+  "portrait": {
+    "w": 983,
+    "h": 1437,
+    "widths": [
+      480,
+      800,
+      983
+    ],
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAQBgCdASoYACMAPuFcpU2opSOiMA1REBwJaQAAW4CNZDIxQSNNDPmc3/OAOZY8MPI/YzOl3kuTaFAA/u6EqvgJa3Tf3zH5m9hFU0B0FgB1W1aK9whXHwowOUTNc6HNZc6PFotXtlpb1Y2GTKrzcNgRmcum2uQJsik6RfAg2zxOXfDDovDCkVu8Jp1IE+kxFMZzn/WbgAAAAA=="
   },
   "split-film": {
     "w": 1600,
@@ -230,5 +299,41 @@
       1600
     ],
     "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoYAB4APu1orE4ppiSiMAgBMB2JZwDKtCHQmoT1l5AW8lowTAD+yxoY+HjcIEoLJqZwX34g8ssp4HaWdJ+8EaYUFjc7OqAKE4AAAA=="
+  },
+  "tragaluz-pic": {
+    "w": 3306,
+    "h": 5243,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwBACdASoYACYAPu1oqVAppaOiqqoBMB2JYwC9WBZtZFgNgbpSRXvU868V1c4vcAAA/vKV/qtbwm+j9euIowGR78SYVwQt5V2TM431VIRbbVKsHjhYiN4NwhlrAAAA"
+  },
+  "where-is-my-mind-still": {
+    "w": 3828,
+    "h": 2880,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwBACdASoYABIAPu1krlAppSQisBgIATAdiWcAyFwF88G9qQmgywL+cu46oPEgAPcH4di1OW0DeKBjHfwF6JQtloMnUwyFF/9fM9TRyEEXZE4Qhc3x7jnZKiKCXHAA"
+  },
+  "ximena-lamadrid-pic": {
+    "w": 4128,
+    "h": 6192,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBgCdASoYACQAPtVYo02oJSMiOrmYAQAaiWUAz2Qh38NGpSeN1hFzZ0J1dWvehXqpqBUTT2qQaHQAAP72iB2WHkCkjoVM4OJ7etPZ+ugq+6KUk87YW3Bfo4+yb+SRwMNSFk3rVjycDKQ/JeHH/kTEMiVcypgWRs9AKose3XfQAAAA"
   }
 }

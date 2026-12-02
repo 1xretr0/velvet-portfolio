@@ -40,10 +40,11 @@ const items = [
 </section>
 
 <style>
+  .split { padding-bottom: calc(var(--section) * 0.6); }
   .split__grid {
     display: grid;
     gap: 2px;
-    background: var(--paper);
+    background: var(--bg);
   }
   @media (min-width: 700px) {
     .split__grid { grid-template-columns: 1fr 1fr; }

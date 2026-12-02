@@ -17,69 +17,68 @@ export const site = {
   shortName: 'XX',
 
   role: {
-    es: 'Dirección de fotografía · Producción · Fotografía',
-    en: 'Cinematography · Production · Photography',
+    es: 'Dirección · Producción · Fotografía',
+    en: 'Direction · Production · Photography',
   },
 
   // One line, shown in the hero. PLACEHOLDER
   tagline: {
-    es: 'Imágenes que respiran: luz natural, tiempo y cuerpos en el espacio.',
-    en: 'Images that breathe: natural light, time and bodies in space.',
+    es: 'Vivir las historias que contamos.',
+    en: 'To live the stories we tell.',
   },
 
   // Used for <meta name="description"> and social cards. PLACEHOLDER
   description: {
-    es: 'Ximena Xolalpa es directora de fotografía, productora y fotógrafa radicada en la Ciudad de México. Cine de ficción, documental y fotografía fija.',
-    en: 'Ximena Xolalpa is a Mexico City–based cinematographer, producer and photographer working across fiction, documentary and still photography.',
+    es: 'Ximena Xolalpa es directora, productora y fotógrafa radicada en la Ciudad de México. Cine de ficción, documental y fotografía fija.',
+    en: 'Ximena Xolalpa is a Mexico City-based cinematographer, producer and photographer working across fiction, documentary and still photography.',
   },
 
   location: { es: 'Ciudad de México', en: 'Mexico City' },
 
-  // Contact — PLACEHOLDER
-  email: 'hola@ximenaxolalpa.com',
+  // Contact
+  email: 'ximena.x.villa@gmail.com',
   socials: [
-    { label: 'Instagram', handle: '@ximenaxolalpa', url: 'https://www.instagram.com/' },
-    { label: 'LinkedIn', handle: 'in/ximenaxolalpa', url: 'https://www.linkedin.com/' },
+    { label: 'Instagram', handle: '@velvet_girl.x', url: 'https://www.instagram.com/' },
+    { label: 'LinkedIn', handle: 'in/ximena-xolalpa', url: 'https://www.linkedin.com/' },
   ],
 
   // Hero background video. Files live in public/media/video/.
   // Provide: <name>.webm, <name>.mp4 (desktop, ≤5 MB) and <name>-mobile.webm/.mp4 (≤1.5 MB).
   hero: {
     video: '/media/video/hero', // base path, no extension
-    poster: 'hero-poster',     // image key, 16:9
+    poster: 'where-is-my-mind-still',     // image key, 16:9
   },
 
   // Portfolio split (two stills leading to the categories). Image keys, 4:5.
   split: {
-    film: 'split-film',
-    photography: 'split-photography',
+    film: 'fragmentos-still',
+    photography: 'tragaluz-pic',
   },
 
   about: {
     video: '/media/video/about',
-    poster: 'about-poster',
+    poster: 'ny-still',
     portrait: 'portrait', // image key, 4:5
-    // PLACEHOLDER
+
     quote: {
-      es: 'No busco la imagen perfecta; busco la que todavía está viva cuando se apaga la cámara.',
-      en: 'I’m not after the perfect image; I’m after the one that’s still alive when the camera stops.',
+      es: 'Respiro por experimentar todas las vidas posibles a través del cine',
+      en: 'I breathe for experimenting all the possible lifes through film.',
     },
-    // Paragraphs. PLACEHOLDER
+    // Paragraphs.
     bio: {
       es: [
-        'Ximena Xolalpa (Ciudad de México) es directora de fotografía, productora y fotógrafa. Su trabajo se mueve entre la ficción y el documental, con una mirada atenta a la luz disponible, los tiempos largos y la intimidad de los espacios cotidianos.',
-        'Estudió cinematografía en el Centro de Capacitación Cinematográfica y ha fotografiado cortometrajes, largometrajes documentales y piezas para marcas culturales. Sus películas se han presentado en festivales de México, Latinoamérica y Europa.',
+        'Soy una cineasta apasionada, directora creativa y narradora visual con experiencia tanto en la producción de cine de ficción como documental. Con una licenciatura en Arte y Producción Cinematográfica, mi trabajo se basa en la exploración cultural, la experimentación técnica y la creación de historias significativas desde una perspectiva multidisciplinar.',
+        'Mi visión creativa se basa en la profundidad emocional, la justicia social y la perspectiva de género. Ya sea detrás de la cámara o coordinando a mi equipo, me comprometo a ampliar la comunidad de mujeres cineastas con historias que resuenen y trasciendan más allá de la pantalla grande.',
       ],
-      en: [
-        'Ximena Xolalpa (Mexico City) is a cinematographer, producer and photographer. Her work moves between fiction and documentary, with close attention to available light, long durations and the intimacy of everyday spaces.',
-        'She studied cinematography at the Centro de Capacitación Cinematográfica and has shot short films, feature documentaries and pieces for cultural brands. Her films have screened at festivals across Mexico, Latin America and Europe.',
-      ],
+	  en: [
+		'I\'m a passionate filmmaker, creative director and visual storyteller with a background in both fiction and documentary film production. With a Bachelor\'s Degree in Arts and Film Production, my work is rooted in cultural exploration, technical experimentation and crafting meaningful stories through a multidisciplinary lens.',
+        'My creative vision is driven by emotional depth, social justice and gender perspective. Whether I\'m behind the camera or coordinating a team, I\'m committed to expand the women filmmakers community with stories that resonate.',
+	  ]
     },
-    // Short résumé list shown under the bio. PLACEHOLDER
+    // Short résumé list shown under the bio.
     cv: [
-      { label: { es: 'Festivales', en: 'Festivals' }, value: 'FICM Morelia · FICG Guadalajara · DOCSMX · Ambulante · BAFICI' },
-      { label: { es: 'Formación', en: 'Education' }, value: 'CCC — Cinematografía, 2016–2020' },
-      { label: { es: 'Equipo', en: 'Kit' }, value: 'ARRI Alexa Mini · Sony FX6 · Leica M6 · 16 mm' },
+      { label: { es: 'Festivales', en: 'Festivals' }, value: 'FICM · NY Lift-Off · Shorts Mexico · Feratum' },
+      { label: { es: 'Formación', en: 'Education' }, value: 'Universidad Vasco de Quiroga, 2020-2024 · University of Regina 2023.' },
     ],
   },
 } as const;
