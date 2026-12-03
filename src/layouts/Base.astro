@@ -26,7 +26,7 @@ const t = ui[lang];
 const origin = site.url.replace(/\/$/, '');
 const canonical = origin + localePath(lang, path);
 const alt = { es: origin + localePath('es', path), en: origin + localePath('en', path) };
-const ogImage = `${origin}/og-image.jpg`;
+const ogImage = `${origin}/og-image.jpg?v=2`; // bump ?v= after changing the card (npm run og): WhatsApp caches by URL
 ---
 
 <!doctype html>

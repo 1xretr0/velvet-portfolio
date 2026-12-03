@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers Static Assets: serves ./dist as a static site (no Worker code).
+  // `npm run deploy` builds, then `wrangler deploy` uploads dist/ to this Worker.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ximena-xolalpa",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./dist",
+    // Unknown URLs get dist/404.html with a real 404 status.
+    "not_found_handling": "404-page"
+  }
+}

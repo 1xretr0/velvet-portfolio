@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Generates clearly-labelled PLACEHOLDER originals in assets/originals/ with the
- * correct aspect ratios, plus public/og-image.jpg and icon PNGs.
+ * correct aspect ratios, plus icon PNGs (the social card is scripts/make-og.mjs).
  * Never overwrites an existing file unless you pass --force, so it is safe to
  * run after you have started adding real images.
  */
@@ -74,18 +74,9 @@ for (const p of projects) {
   }
 }
 
-// Social card + icons (written straight to /public, they are not responsive images).
+// Icons (written straight to /public, they are not responsive images).
+// The social card (og-image.jpg) now lives in scripts/make-og.mjs → `npm run og`.
 const pub = path.join(ROOT, 'public');
-const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <rect width="100%" height="100%" fill="#121212"/>
-  <text x="80" y="420" fill="#f5f5f5" font-family="Helvetica, Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="-3">Ximena Xolalpa</text>
-  <text x="84" y="490" fill="#b8beb5" font-family="Helvetica, Arial, sans-serif" font-size="30" letter-spacing="4">CINEMATOGRAPHY · PRODUCTION · PHOTOGRAPHY</text>
-  <rect x="84" y="160" width="60" height="3" fill="#a74d4a"/>
-  <text x="84" y="590" fill="#818b7e" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="3">PLACEHOLDER OG IMAGE · 1200×630</text>
-</svg>`;
-if (FORCE || !(await exists(path.join(pub, 'og-image.jpg'))))
-  await sharp(Buffer.from(og)).jpeg({ quality: 85 }).toFile(path.join(pub, 'og-image.jpg'));
-
 const iconBuf = await readFile(path.join(pub, 'favicon.svg'));
 await sharp(iconBuf, { density: 600 }).resize(180, 180).png().toFile(path.join(pub, 'apple-touch-icon.png'));
 await sharp(iconBuf, { density: 300 }).resize(32, 32).png().toFile(path.join(pub, 'favicon-32.png'));

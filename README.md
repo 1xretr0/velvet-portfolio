@@ -35,7 +35,7 @@ npm run preview      # serve dist/ locally to check the production build
 | Raw video masters (you drop files here) | `assets/video-src/` |
 | Encoded background videos (served) | `public/media/video/` |
 | Generated responsive images (served, don't edit by hand) | `public/media/img/` + `src/content/image-manifest.json` |
-| Social share image (1200×630) | `public/og-image.jpg` |
+| Social share image (1200×630: WhatsApp, LinkedIn, X previews) | `public/og-image.jpg`. Regenerate its text from `site.ts` with `npm run og`, or replace the file with your own 1200×630 JPG (<300 KB). Then bump `?v=2` → `?v=3` in `src/layouts/Base.astro` (`ogImage`) because apps cache previews by URL, and redeploy. |
 | Favicon | `public/favicon.svg` (PNG variants are generated from it by `npm run placeholders`) |
 | Colors, type scale, spacing | top of `src/styles/global.css` |
 | Production domain (canonical URLs, sitemap, OG) | `site.url` in `src/content/site.ts` **and** the `Sitemap:` line in `public/robots.txt` |
@@ -194,3 +194,22 @@ public/                 fonts, media, icons, robots.txt (copied as-is to dist/)
 | `npm run preview` | Serve `dist/` |
 | `npm run images` | Optimize `assets/originals/` → `public/media/img/` |
 | `npm run placeholders` | Create missing placeholder images & videos, then optimize |
+| `npm run deploy` | Build, then upload `dist/` to Cloudflare (production) |
+
+---
+
+## 8. Deploying (Cloudflare Workers Static Assets)
+
+The site is served by a Cloudflare **Worker with static assets** (no Worker code), configured in `wrangler.jsonc`. `npm run deploy` builds the site and uploads `dist/`. **GitHub only holds code**: `assets/` and `public/media/` are git-ignored, so images and videos never touch the repo. Pushing to GitHub does **not** deploy anything.
+
+```bash
+npx wrangler login      # one time, opens the browser
+npm run deploy          # astro build + wrangler deploy
+```
+
+- Live at https://ximena-xolalpa.sebasmorandez.workers.dev (Worker name `ximena-xolalpa` in `wrangler.jsonc`; the name and the `workers.dev` account subdomain decide the URL).
+- Deploy from a machine that has `public/media/` and `src/content/image-manifest.json` up to date. If you changed originals, run `npm run images` first, or the live site gets old media.
+- Free tier limits: 25 MiB per file and 20,000 files (we're at ~450 files, largest ~4.5 MB).
+- **Back up `assets/`** (originals and raw video masters) somewhere other than this computer. It is git-ignored, so GitHub doesn't have it.
+- Custom domain: Cloudflare dashboard → Workers & Pages → `ximena-xolalpa` → Settings → Domains & Routes. Then set `site.url` in `src/content/site.ts` and the `Sitemap:` line in `public/robots.txt` to that domain and redeploy, so canonical links, social cards and the sitemap point at the right address.
+- Why not Pages: wrangler 4.169 can no longer create classic Cloudflare Pages projects, and Cloudflare recommends Workers for new sites. The dashboard's "upload assets" flow also creates a Worker, not a Pages project.
