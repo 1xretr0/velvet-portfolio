@@ -15,6 +15,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (page) => site.portfolioLive || !page.includes('/portfolio/'),
       i18n: { defaultLocale: 'es', locales: { es: 'es-MX', en: 'en' } },
     }),
   ],

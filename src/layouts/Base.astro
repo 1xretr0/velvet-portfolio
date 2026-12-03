@@ -18,9 +18,10 @@ interface Props {
   preload?: { key: string; sizes: string };
   jsonLd?: object[];
   headerTheme?: 'overlay' | 'solid';
+  noindex?: boolean;
 }
 
-const { lang, path, title, description, preload, jsonLd = [], headerTheme = 'solid' } = Astro.props;
+const { lang, path, title, description, preload, jsonLd = [], headerTheme = 'solid', noindex = false } = Astro.props;
 const t = ui[lang];
 const origin = site.url.replace(/\/$/, '');
 const canonical = origin + localePath(lang, path);
@@ -35,6 +36,7 @@ const ogImage = `${origin}/og-image.jpg`;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es-MX" href={alt.es} />
     <link rel="alternate" hreflang="en" href={alt.en} />

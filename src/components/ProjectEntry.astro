@@ -62,7 +62,7 @@ const flip = index % 2 === 1;
     {p.format && <p class="entry__format">{p.format[lang]}</p>}
     <p class="entry__synopsis">{p.synopsis[lang]}</p>
     <dl class="entry__meta">
-      <div><dt class="label">{t.year}</dt><dd>{p.year}</dd></div>
+      <div><dt class="label">{t.year}</dt><dd>{p.place ? `${p.year} · ${p.place[lang]}` : p.year}</dd></div>
       <div><dt class="label">{t.role}</dt><dd>{p.role[lang]}</dd></div>
       {p.credits?.map((c) => <div><dt class="label">{c.label[lang]}</dt><dd>{c.value}</dd></div>)}
       {p.screenings && <div><dt class="label">{t.screenings}</dt><dd>{p.screenings}</dd></div>}

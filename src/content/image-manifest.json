@@ -110,6 +110,30 @@
     ],
     "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYAB4APu1sq06ppqOiMBgIATAdiWcAwoAVojDcgsJOgAD+5kaNueF/aYwmrx28vkl8DL7X0fI1/2Uj4TLA9YZTtFZ6368SJ6wdQeDQAAA="
   },
+  "esto-no-es-el-mar-poster": {
+    "w": 8268,
+    "h": 11811,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBgCdASoYACIAPuFeo02opSMiNVv4ARAcCWMAuyGDAv7QnVOSIHD5xB4baJ3QJhfdnk5tXHv3kgAA/vTTMfcX5Zla9gJqLHUnntPBVBySP/sTQ6SvIMNuOKhJwj5qnbJ3cSZEKBmpdO3TH5HZwYECaCfrGuZRA66uuzMU5zn3jhwqWIViWZP0aZ6AAA=="
+  },
+  "esto-no-es-el-mar-poster2": {
+    "w": 5830,
+    "h": 8114,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBQCdASoYACEAPtVWoU2oJKMiOrmYAQAaiUATpf45ooNj3UsBYcA46TUaIMk56bCz7cq9AAD+cZsOQ3f09VqQ5HMQa1nDBiVhp9i7iV/Qa9LwmdWAkrkJAYSANNwXw0nlhFlPGi2bjEmV7cBkvnemG3bFZ+b2kL5UVWjqwaGN6WL8V1LmOnzaeVrXs548l88CZHMOShEH5OhaAAA="
+  },
   "esto-no-es-el-mar-still": {
     "w": 2048,
     "h": 1536,
@@ -311,6 +335,18 @@
       2400
     ],
     "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwBACdASoYACYAPu1oqVAppaOiqqoBMB2JYwC9WBZtZFgNgbpSRXvU868V1c4vcAAA/vKV/qtbwm+j9euIowGR78SYVwQt5V2TM431VIRbbVKsHjhYiN4NwhlrAAAA"
+  },
+  "ventura-still": {
+    "w": 3840,
+    "h": 2160,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoYAA4APu1orU2ppqSiMAgBMB2JZgCdABUcMx7GLLfEAAD+Len5eHtlsG86cl7An3HO/LLadtpha1fnBAGvmVxEUMlGXntFcwEqOkbnIDrsd6O9W5/Ykx32sGewAA=="
   },
   "where-is-my-mind-still": {
     "w": 3828,

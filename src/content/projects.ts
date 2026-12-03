@@ -19,129 +19,142 @@ export type Lang = 'es' | 'en';
 export type L10n = Record<Lang, string>;
 
 export interface Project {
-  slug: string;
-  category: 'film' | 'photography';
-  featured?: boolean;
-  title: L10n;
-  year: string;
-  role: L10n;
-  format?: L10n;
-  synopsis: L10n;
-  credits?: { label: L10n; value: string }[];
-  screenings?: string;
-  poster: string;
-  still?: string;
-  gallery?: string[];
-  video?: { provider: 'vimeo' | 'youtube'; id: string };
+	slug: string;
+	category: 'film' | 'photography';
+	featured?: boolean;
+	title: L10n;
+	year: string;
+	place?: L10n;
+	role: L10n;
+	format?: L10n;
+	synopsis: L10n;
+	credits?: { label: L10n; value: string }[];
+	screenings?: string;
+	poster: string;
+	still?: string;
+	gallery?: string[];
+	video?: { provider: 'vimeo' | 'youtube'; id: string };
 }
 
 export const projects: Project[] = [
-  {
-    slug: 'esto-no-es-el-mar',
-    category: 'film',
-    featured: true,
-    title: { es: 'Esto no es el Mar', en: 'This is not the Sea' },
-    year: '2026',
-    role: { es: 'Dirección de fotografía · Coproducción', en: 'Cinematographer · Co-producer' },
-    format: { es: 'Largometraje documental · 74 min', en: 'Feature documentary · 74 min' },
-    synopsis: {
-      es: 'Un año con las salineras de Cuyutlán, Colima: un oficio heredado de madres a hijas que resiste al mar, al calor y al olvido.',
-      en: 'A year with the salt harvesters of Cuyutlán, Colima: a craft passed from mothers to daughters, resisting the sea, the heat and oblivion.',
-    },
-    credits: [
-      { label: { es: 'Dirección', en: 'Director' }, value: 'Mariana Ortega' },
-      { label: { es: 'Producción', en: 'Producer' }, value: 'Ximena Xolalpa, Lucía Paz' },
-    ],
-    screenings: 'DOCSMX 2024 · Ambulante 2025',
-    poster: 'esto-no-es-el-mar-still',
-    still: 'agua-de-sal-still',
-    video: { provider: 'youtube', id: 'aqz-KE-bpKQ' },
-  },
-  {
-    slug: 'ximena-lamadrid',
-    category: 'photography',
-    featured: true,
-    title: { es: 'Marie Claire', en: 'Marie Claire' },
-    year: '2026',
-    role: { es: 'Fotografía', en: 'Photography' },
-    format: { es: 'Serie fotográfica · 35 mm', en: 'Photo series · 35 mm' },
-    synopsis: {
-      es: 'Retratos de bailarinas de danza contemporánea en ensayos, iluminados únicamente por las ventanas del estudio.',
-      en: 'Portraits of contemporary dancers in rehearsal, lit only by the studio windows.',
-    },
-    screenings: 'Galería Casa Lamm, CDMX 2023',
-    poster: 'ximena-lamadrid-pic',
-    gallery: ['cuerpos-de-luz-1', 'cuerpos-de-luz-2', 'cuerpos-de-luz-3'],
-  },
-  {
-    slug: 'caeruleus',
-    category: 'film',
-    featured: true,
-    title: { es: 'Caeruleus', en: 'Caeruleus' },
-    year: '2023',
-    role: { es: 'Dirección y Producción', en: 'Direction and Production' },
-    format: { es: 'Documental · 18 min', en: 'Documentary · 18 min' },
-    synopsis: {
-      es: 'Dos hermanas regresan a la casa familiar en la sierra de Puebla para vaciarla antes de su venta. Entre cajas y corrientes de aire, la casa se niega a quedarse en silencio.',
-      en: 'Two sisters return to the family house in the Puebla highlands to empty it before it is sold. Between boxes and drafts, the house refuses to fall silent.',
-    },
-    credits: [
-      { label: { es: 'Dirección', en: 'Director' }, value: 'Ximena Xolalpa' },
-      { label: { es: 'Producción', en: 'Producer' }, value: 'Ximena Xolalpa' },
-    ],
-    screenings: 'FICM Morelia 2025 · Shorts México',
-    poster: 'caeruleus-poster',
-    still: 'la-casa-del-viento-still',
-    video: { provider: 'vimeo', id: '76979871' },
-  },
-  {
-    slug: 'lo-que-queda',
-    category: 'film',
-    title: { es: 'Lo que queda', en: 'What Remains' },
-    year: '2023',
-    role: { es: 'Producción', en: 'Producer' },
-    format: { es: 'Cortometraje de ficción · 12 min', en: 'Fiction short · 12 min' },
-    synopsis: {
-      es: 'Después del sismo, un velador cuida un edificio vacío en la colonia Roma y descubre que no es el único que se quedó.',
-      en: 'After the earthquake, a night watchman guards an empty building in Colonia Roma and finds he is not the only one who stayed.',
-    },
-    credits: [{ label: { es: 'Dirección', en: 'Director' }, value: 'Tomás Rivera' }],
-    screenings: 'FICG Guadalajara 2023',
-    poster: 'lo-que-queda-poster',
-    still: 'lo-que-queda-still',
-    video: { provider: 'vimeo', id: '22439234' },
-  },
-  {
-    slug: 'mercado-sonoro',
-    category: 'film',
-    title: { es: 'Mercado sonoro', en: 'Market Sounds' },
-    year: '2022',
-    role: { es: 'Dirección de fotografía', en: 'Director of Photography' },
-    format: { es: 'Videoclip · 4 min', en: 'Music video · 4 min' },
-    synopsis: {
-      es: 'Un recorrido en un solo plano por el mercado de Jamaica al amanecer para el grupo Son Lunar.',
-      en: 'A single-take journey through the Jamaica flower market at dawn, for the band Son Lunar.',
-    },
-    poster: 'mercado-sonoro-poster',
-    still: 'mercado-sonoro-still',
-    video: { provider: 'youtube', id: 'aqz-KE-bpKQ' },
-  },
-  {
-    slug: 'norte-quieto',
-    category: 'photography',
-    title: { es: 'Norte quieto', en: 'Still North' },
-    year: '2022',
-    role: { es: 'Fotografía', en: 'Photography' },
-    format: { es: 'Serie fotográfica · formato medio', en: 'Photo series · medium format' },
-    synopsis: {
-      es: 'Paisajes del desierto de Sonora en las horas en que nada se mueve.',
-      en: 'Landscapes of the Sonoran desert in the hours when nothing moves.',
-    },
-    poster: 'norte-quieto-poster',
-    gallery: ['norte-quieto-1', 'norte-quieto-2', 'norte-quieto-3'],
-  },
+	{
+		slug: 'esto-no-es-el-mar',
+		category: 'film',
+		featured: true,
+		title: { es: 'Esto no es el Mar', en: 'This is not the Sea' },
+		year: '2026',
+		place: {es: 'Morelia, Michoacán', en: 'Morelia, Michoacan'},
+		role: { es: 'Producción', en: 'Production' },
+		format: { es: 'Cortometraje de Ficción · 5 min', en: 'Fiction short-film · 5 min' },
+		synopsis: {
+			es: 'La promesa de regresar.',
+			en: 'The promise of coming back.',
+		},
+		credits: [
+			{ label: { es: 'Dirección', en: 'Director' }, value: 'Paula Olivier, Efrén Muñoz' },
+			{ label: { es: 'Producción', en: 'Producer' }, value: 'Ximena Xolalpa' },
+		],
+		screenings: '24th FICM',
+		// PLACEHOLDER
+		poster: 'esto-no-es-el-mar-poster',
+		still: 'esto-no-es-el-mar-still',
+		video: { provider: 'youtube', id: 'aqz-KE-bpKQ' },
+	},
+	{
+		slug: 'ximena-lamadrid',
+		category: 'photography',
+		featured: true,
+		title: { es: 'Marie Claire', en: 'Marie Claire' },
+		year: '2026',
+		place: {es: 'Ciudad de México', en: 'Mexico city'},
+		role: { es: 'Fotografía', en: 'Photography' },
+		format: { es: 'Serie fotográfica · 35 mm', en: 'Photo series · 35 mm' },
+		synopsis: {
+			es: 'Cobertura fotográfica de talento Vision Entertainment en pasarela Marie Claire.',
+			en: 'Photography coverage of Vision Entertainment\'s talent at the Marie Claire\'s runway.',
+		},
+		// PLACEHOLDER
+		poster: 'ximena-lamadrid-pic',
+		gallery: ['ximena-lamadrid-pic', 'cuerpos-de-luz-2', 'cuerpos-de-luz-3'],
+	},
+	{
+		slug: 'caeruleus',
+		category: 'film',
+		featured: true,
+		title: { es: 'Caeruleus', en: 'Caeruleus' },
+		year: '2023',
+		place: {es: 'Canadá', en: 'Canada'},
+		role: { es: 'Dirección y Producción', en: 'Direction and Production' },
+		format: { es: 'Documental · 18 min', en: 'Documentary · 18 min' },
+		synopsis: {
+			es: 'Documenta la importancia de apreciar las obras realizadas por los jóvenes artistas de nuestra generación y escuchar sus voces, utilizando el arte puede como método de sanación.',
+			en: 'Documents the importance of appreciating the art made by young artists from our generation, and listening to their voices, by utilizing the art as a healing method.',
+		},
+		credits: [
+			{ label: { es: 'Directora y Productora', en: 'Director and Producer' }, value: 'Ximena Xolalpa' },
+		],
+		screenings: 'New York Lift-off Film Festival 2024',
+		poster: 'caeruleus-poster',
+	// PLACEHOLDER
+		still: 'la-casa-del-viento-still',
+		video: { provider: 'vimeo', id: '76979871' },
+	},
+	{
+		slug: 'ventura-429',
+		category: 'film',
+		title: { es: 'Ventura 429', en: 'Ventura 429' },
+		year: '2025',
+		place: {es: 'Morelia, Michoacán', en: 'Morelia, Michoacan'},
+		role: { es: 'Producción', en: 'Producer' },
+	// PLACEHOLDER
+		format: { es: 'Cortometraje de ficción · 12 min', en: 'Fiction short · 12 min' },
+		synopsis: {
+			es: 'La casa se desdibuja entre los recuerdos de Fer, una niña que disfrutaba del jardín y las fiestas en casa de sus abuelos.',
+			en: 'The house unveils within Fer\'s memories, a girl that used to enjoy the garden and the parties at their grandpa\'s home.',
+		},
+		credits: [{ label: { es: 'Directora', en: 'Director' }, value: 'Paula Olivier' }],
+		screenings: '23th FICM',
+	// PLACEHOLDER
+		poster: 'lo-que-queda-poster',
+		still: 'ventura-still',
+		video: { provider: 'vimeo', id: '22439234' },
+	},
+	{
+		slug: 'xv-netflix',
+		category: 'photography',
+		featured: false,
+		title: { es: '15 años Netflix México', en: 'Netflix Mexico 15th Anniversary' },
+		year: '2025',
+		place: {es: 'Ciudad de México', en: 'Mexico city'},
+		role: { es: 'Fotografía', en: 'Photography' },
+		format: { es: 'Serie fotográfica · 35 mm', en: 'Photo series · 35 mm' },
+		synopsis: {
+			es: 'Cobertura fotográfica de talento Vision Entertainment en evento privado de Netflix México.',
+			en: 'Photography coverage of Vision Entertainment\'s talent at a Netflix Mexico private party.',
+		},
+		// PLACEHOLDER
+		poster: 'ximena-lamadrid-pic',
+		gallery: ['ximena-lamadrid-pic', 'cuerpos-de-luz-2', 'cuerpos-de-luz-3'],
+	},
+	{
+		slug: 'prime-video-latam',
+		category: 'photography',
+		featured: false,
+		title: { es: 'Prime Video presents: Latam', en: 'Prime Video presents: Latam' },
+		year: '2025',
+		place: {es: 'Ciudad de México', en: 'Mexico city'},
+		role: { es: 'Fotografía', en: 'Photography' },
+		format: { es: 'Serie fotográfica · 35 mm', en: 'Photo series · 35 mm' },
+		synopsis: {
+			es: 'Cobertura fotográfica de talento Vision Entertainment en presentación Latam de Prime Video.',
+			en: 'Photography coverage of Vision Entertainment\'s talent at the Prime Video\'s Latam presentation.',
+		},
+		// PLACEHOLDER
+		poster: 'ximena-lamadrid-pic',
+		gallery: ['ximena-lamadrid-pic', 'cuerpos-de-luz-2', 'cuerpos-de-luz-3'],
+	},
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
 export const projectsBy = (category: Project['category']) =>
-  projects.filter((p) => p.category === category);
+	projects.filter((p) => p.category === category);

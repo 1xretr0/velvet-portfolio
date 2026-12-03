@@ -13,6 +13,9 @@ export const site = {
   // Canonical production URL (used for canonical / OG / sitemap). PLACEHOLDER
   url: 'https://ximenaxolalpa.com',
 
+  // false → /portfolio/ pages render a "coming soon" notice (noindex, no sitemap entry); true → full portfolio.
+  portfolioLive: false,
+
   name: 'Ximena Xolalpa',
   shortName: 'XX',
 
