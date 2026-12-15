@@ -55,10 +55,9 @@ export const projects: Project[] = [
 			{ label: { es: 'Producción', en: 'Producer' }, value: 'Ximena Xolalpa' },
 		],
 		screenings: '24th FICM',
-		// PLACEHOLDER
 		poster: 'esto-no-es-el-mar-poster',
 		still: 'esto-no-es-el-mar-still',
-		video: { provider: 'youtube', id: 'aqz-KE-bpKQ' },
+		video: { provider: 'youtube', id: 'CRHrjke6Ouc' },
 	},
 	{
 		slug: 'ximena-lamadrid',
@@ -73,9 +72,8 @@ export const projects: Project[] = [
 			es: 'Cobertura fotográfica de talento Vision Entertainment en pasarela Marie Claire.',
 			en: 'Photography coverage of Vision Entertainment\'s talent at the Marie Claire\'s runway.',
 		},
-		// PLACEHOLDER
 		poster: 'ximena-lamadrid-pic',
-		gallery: ['ximena-lamadrid-pic', 'cuerpos-de-luz-2', 'cuerpos-de-luz-3'],
+		gallery: ['ximena-lamadrid-2', 'macarena-os', 'sandra-echeverria'],
 	},
 	{
 		slug: 'caeruleus',
@@ -87,17 +85,16 @@ export const projects: Project[] = [
 		role: { es: 'Dirección y Producción', en: 'Direction and Production' },
 		format: { es: 'Documental · 18 min', en: 'Documentary · 18 min' },
 		synopsis: {
-			es: 'Documenta la importancia de apreciar las obras realizadas por los jóvenes artistas de nuestra generación y escuchar sus voces, utilizando el arte puede como método de sanación.',
-			en: 'Documents the importance of appreciating the art made by young artists from our generation, and listening to their voices, by utilizing the art as a healing method.',
+			es: 'El arte de la vida vista a través de los ojos de Lonny Chauhan, un joven artista encontrando su camino en el mundo, viviendo la fluidez y el cambio del tiempo con sus creaciones.',
+			en: 'The art of life seen through the eyes of Lonny Chauhan, a young artist who’s finding his way in the world by embracing the change and fluidity of time itself through his creations.',
 		},
 		credits: [
 			{ label: { es: 'Directora y Productora', en: 'Director and Producer' }, value: 'Ximena Xolalpa' },
 		],
 		screenings: 'New York Lift-off Film Festival 2024',
 		poster: 'caeruleus-poster',
-	// PLACEHOLDER
-		still: 'la-casa-del-viento-still',
-		video: { provider: 'vimeo', id: '76979871' },
+		still: 'caeruleus-still',
+		video: { provider: 'youtube', id: 'L67rjaQLRbA' },
 	},
 	{
 		slug: 'ventura-429',
@@ -106,18 +103,16 @@ export const projects: Project[] = [
 		year: '2025',
 		place: {es: 'Morelia, Michoacán', en: 'Morelia, Michoacan'},
 		role: { es: 'Producción', en: 'Producer' },
-	// PLACEHOLDER
 		format: { es: 'Cortometraje de ficción · 12 min', en: 'Fiction short · 12 min' },
 		synopsis: {
 			es: 'La casa se desdibuja entre los recuerdos de Fer, una niña que disfrutaba del jardín y las fiestas en casa de sus abuelos.',
-			en: 'The house unveils within Fer\'s memories, a girl that used to enjoy the garden and the parties at their grandpa\'s home.',
+			en: 'The house unveils within Fer\'s memories, a girl that used to enjoy the garden and parties at their grandpa\'s home.',
 		},
 		credits: [{ label: { es: 'Directora', en: 'Director' }, value: 'Paula Olivier' }],
 		screenings: '23th FICM',
-	// PLACEHOLDER
-		poster: 'lo-que-queda-poster',
+		poster: 'ventura-poster',
 		still: 'ventura-still',
-		video: { provider: 'vimeo', id: '22439234' },
+		video: { provider: 'youtube', id: 'iD3xaM4hFEM' },
 	},
 	{
 		slug: 'xv-netflix',
@@ -132,9 +127,8 @@ export const projects: Project[] = [
 			es: 'Cobertura fotográfica de talento Vision Entertainment en evento privado de Netflix México.',
 			en: 'Photography coverage of Vision Entertainment\'s talent at a Netflix Mexico private party.',
 		},
-		// PLACEHOLDER
-		poster: 'ximena-lamadrid-pic',
-		gallery: ['ximena-lamadrid-pic', 'cuerpos-de-luz-2', 'cuerpos-de-luz-3'],
+		poster: 'virgilio-delgado-pic',
+		gallery: ['chivo-pic', 'elyfer-torres-pic', 'virgilio-delgado-pic'],
 	},
 	{
 		slug: 'prime-video-latam',
@@ -149,9 +143,27 @@ export const projects: Project[] = [
 			es: 'Cobertura fotográfica de talento Vision Entertainment en presentación Latam de Prime Video.',
 			en: 'Photography coverage of Vision Entertainment\'s talent at the Prime Video\'s Latam presentation.',
 		},
-		// PLACEHOLDER
-		poster: 'ximena-lamadrid-pic',
-		gallery: ['ximena-lamadrid-pic', 'cuerpos-de-luz-2', 'cuerpos-de-luz-3'],
+		poster: 'yany-prado-pic1',
+		gallery: ['prime-pic', 'yany-prado-pic1', 'yany-prado-pic2'],
+	},
+	{
+		slug: 'mirinkua',
+		category: 'film',
+		featured: false,
+		title: { es: 'Mirinkua', en: 'Mirinkua' },
+		year: '2024',
+		place: {es: 'Morelia, Michoacán', en: 'Morelia, Michoacan'},
+		role: { es: 'Dirección', en: 'Dirección' },
+		format: { es: 'Cortometraje de terror · 12 min', en: 'Horror short · 12 min' },
+		synopsis: {
+			es: 'Por las noches, un alma en pena conocida entre el pueblo como la Mirinkua, recorre las aguas del lago de Tzintzuntzan, castigando a todo aquel hombre que se lo merezca.',
+			en: 'During the nigths, a grieving soul know as the Mirinkua wanders the waters of the Tzintzuntzan lake, punishing every man who deserves it.',
+		},
+		credits: [{ label: { es: 'Directora', en: 'Director' }, value: 'Ximena Xolalpa & Regina Mungia' }],
+		screenings: 'Animal Film Fest',
+		poster: 'mirinkua-poster',
+		still: 'mirinkua-still',
+		video: { provider: 'youtube', id: '0jawkk8zusE' },
 	},
 ];
 

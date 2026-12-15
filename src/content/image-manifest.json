@@ -44,9 +44,33 @@
     ],
     "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQBQCdASoYACAAPtlgpk2oJiOiN/qoAQAbCWUAC/RDs3RugdFvrALVGPhj2FejSDlmoQjWvy4AAP2UsQT0limmHmerMKHv/XlXY+PxFbdHRr0KfyzZqwv5EWM/c5mLc4CDjp3p5w0o6sT+9+XeLWhLoll3StKktVx8yuCKkDdGT3ZMd9Cz7DjsP1WL1+uDLMYdqFxp8a1lNXXxDewk8qvR7/C/QAAA"
   },
+  "caeruleus-still-2": {
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+    ],
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoYAA4APu1yrU+pp6QiMAgBMB2JQBYdgqeC+8RMeej+CJhAAP6dzL5Y6q/x0xcQFzB8+aqnolTiXG6vp5stuJKwvGk8pIq6rrsFzxPlXRzp0e/swAA="
+  },
   "caeruleus-still": {
-    "w": 5120,
-    "h": 2880,
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+    ],
+    "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoYAA4ALrV2u12jqampiYC0SyAE6ZQAJg/78ajHRboAAP59Ogh16Fj3p86pe0WfwWkbanaveF1Tro/GMaTSnalvSxFVzLv/wAA="
+  },
+  "chivo-pic": {
+    "w": 4753,
+    "h": 3632,
     "widths": [
       480,
       800,
@@ -54,7 +78,7 @@
       1800,
       2400
     ],
-    "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAgCdASoYAA4AA4BaJZgCdMoAGqBWUCKyjIAA/szigRMGThDQIihoauYK6Y5qrOhpozmlSjlhTY1MAQGvYHqrTIsLzZQA"
+    "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABQBACdASoYABIAPu1srFEppaQiqAqpMB2JZwAALtfQz0T2yeRT7CSVXHaAAP7r9stp7sGmXM7DDo0W7ww62gQAbd61Fr+nTlKOAAAA"
   },
   "cuerpos-de-luz-1": {
     "w": 2000,
@@ -100,6 +124,18 @@
     ],
     "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABwBACdASoYACQAPu1iqE2/paOmKq378B2JZwDJTBBPAK+vAL27GAGIS2WIAAD+2U1q1KhoOtqbvFIxF0E0Es0JZdfINyodYv3zQQ2RS4RJWWZ64gOhNdOAAAA="
   },
+  "diana-bovio": {
+    "w": 4128,
+    "h": 6192,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABwBQCdASoYACQAPtFaok2oJaMiOrmYAQAaCUAYG4Q47tyAuU6isewshMP5TkfHdMFDmHJ4AP7u2ljB2yyua+JwwrI56zc1Uoaatox9jfkxtQQJR5XWt2f2wB8le05Gmz68SOv83WMYnSrzCFKKFHpe/oCTw1VrJ9M1zHWfc8HUj3g5Lqi4AA=="
+  },
   "draft-portrait": {
     "w": 1200,
     "h": 1500,
@@ -109,6 +145,18 @@
       1200
     ],
     "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYAB4APu1sq06ppqOiMBgIATAdiWcAwoAVojDcgsJOgAD+5kaNueF/aYwmrx28vkl8DL7X0fI1/2Uj4TLA9YZTtFZ6368SJ6wdQeDQAAA="
+  },
+  "elyfer-torres-pic": {
+    "w": 4128,
+    "h": 5875,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBQCdASoYACIAPu1gqU8ppSOiMBqoATAdiUAYBQLNr1EYKq8hB0eeQVvtKXx09wJYAAD+8pfXTEDRh7Nty6cRacUwkImriZ1s5KOwq5+gAaiJss2PHISupyQztyYNmJCJiDWQxbmWNkAA"
   },
   "esto-no-es-el-mar-poster": {
     "w": 8268,
@@ -214,6 +262,18 @@
     ],
     "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACQAwCdASoYAA4APu1qrU8ppiQiMAgBMB2JZQC7AB1afdsGkkHIAPGXt2jEJtQoJlXXZIIamCwzc3/0aiO3lAAA"
   },
+  "macarena-os": {
+    "w": 4128,
+    "h": 5991,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACwBQCdASoYACMAPt1Yok2opSMiNUgBEBuJZgC/7CzczkF9pDcENw0yhvO4B+GsCNMbH8YcfQAA/u6Q1gudr/daubPDdM2HuN537U+zrt9PmTaMRBCRy32/QFFGT22VNjP2mMU3MeVPcNFLz1CFamhc4ouYzI/e0HtV3uP8Q0yj0W+jYrBhDCKulhf4zJ0IAAA="
+  },
   "mercado-sonoro-poster": {
     "w": 1200,
     "h": 1800,
@@ -235,6 +295,41 @@
       1920
     ],
     "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACQAwCdASoYAA4APu1iqk2ppaQiMAgBMB2JYwCdAA60YORVafCAAPpbO3vxThSzgsqwYbkZwTo742Uv7ZZUAA=="
+  },
+  "mirinkua-poster": {
+    "w": 1728,
+    "h": 2304,
+    "widths": [
+      480,
+      800,
+      1200,
+      1728
+    ],
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQBACdASoYACAAPu1wsVIppiSiqAgBMB2JaQDM0BEcdaFzZ8B2dnFCojGb4AAA/ui/eAU+OdIVNvOian2oV+5oELcVSxEmuMqhBcPlWYeAAA=="
+  },
+  "mirinkua-still-2": {
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+    ],
+    "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAwCdASoYAA4APu1mqk2ppaQiMAgBMB2JZwABHuluo8ciMjqmAAD+/ds4+xPFWGbZ4yfjwNnB+irAAAA="
+  },
+  "mirinkua-still": {
+    "w": 3840,
+    "h": 2160,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAwAwCdASoYAA4APu1kqk2ppaQiMAgBMB2JZQAAetGie/iQAP7wVa1vOaXpkGEArRCBwLQX6cmhn/ek0drqQAAA"
   },
   "norte-quieto-1": {
     "w": 2000,
@@ -302,6 +397,42 @@
     ],
     "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAQBgCdASoYACMAPuFcpU2opSOiMA1REBwJaQAAW4CNZDIxQSNNDPmc3/OAOZY8MPI/YzOl3kuTaFAA/u6EqvgJa3Tf3zH5m9hFU0B0FgB1W1aK9whXHwowOUTNc6HNZc6PFotXtlpb1Y2GTKrzcNgRmcum2uQJsik6RfAg2zxOXfDDovDCkVu8Jp1IE+kxFMZzn/WbgAAAAA=="
   },
+  "prime-pic": {
+    "w": 6006,
+    "h": 4016,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JaACdLwABpCJv8QFSPqsmEIzQAAD+8rTPINpJgcE7+9zv+VSP2uTPbCDXSlOkz1i6CmU4nIF6B55xOQdTHBZzyMGprQAA"
+  },
+  "sandra-echeverria": {
+    "w": 3833,
+    "h": 5278,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBQCdASoYACEAPu1mp0+ppSMiMBVaqTAdiWUAwZAsKYozVBzv4MMORLadWE3JvcQ7gOxK2AAA/vQy2AaEvc21qeQA18QV9lltfP7lKSKu5BPncfG5MsndDw9nzBJ/MaDIduZI71JosnQMjvmHP/x0OOTDYCHkCj5loYvtZ5cyCD5UMAA="
+  },
+  "sebas-dante-pic": {
+    "w": 6192,
+    "h": 4128,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZwDE2CHfZFmhmnk+wAD+8WUsJlp5nK/XrQ+IdtPHY/QAAAA="
+  },
   "split-film": {
     "w": 1600,
     "h": 2000,
@@ -336,6 +467,18 @@
     ],
     "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwBACdASoYACYAPu1oqVAppaOiqqoBMB2JYwC9WBZtZFgNgbpSRXvU868V1c4vcAAA/vKV/qtbwm+j9euIowGR78SYVwQt5V2TM431VIRbbVKsHjhYiN4NwhlrAAAA"
   },
+  "ventura-poster": {
+    "w": 6613,
+    "h": 9449,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBgCdASoYACIAPtVYpE2oJSOiOrmYAQAaiUAYbgQ+HGX0Ls2BRy8CXy61e7EakPBoMKQykxnXm4QAAP6LllHREEULXuyrEbPg9iSl49XpOXKUxRyDGO7uo6csr1NLfmMJwi2TXvzLDBSjPFX0hmw7dDho92o+WAXfz86aEkZPQw5G8b1eZobGAAAAAA=="
+  },
   "ventura-still": {
     "w": 3840,
     "h": 2160,
@@ -347,6 +490,18 @@
       2400
     ],
     "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoYAA4APu1orU2ppqSiMAgBMB2JZgCdABUcMx7GLLfEAAD+Len5eHtlsG86cl7An3HO/LLadtpha1fnBAGvmVxEUMlGXntFcwEqOkbnIDrsd6O9W5/Ykx32sGewAA=="
+  },
+  "virgilio-delgado-pic": {
+    "w": 4128,
+    "h": 6192,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBQCdASoYACQAPulepU2spSMiMAqpkB0JQBgbhDv7yGjc8J9ihnIorUUavQC4YclAAP7w1Yv7hIpsUROq0WdYjqMpqFGRYW0BRRXJswpVM1VxeXwkE8/bw5ozB7qYeMMqxMJDs/OwQAAA"
   },
   "where-is-my-mind-still": {
     "w": 3828,
@@ -360,6 +515,18 @@
     ],
     "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwBACdASoYABIAPu1krlAppSQisBgIATAdiWcAyFwF88G9qQmgywL+cu46oPEgAPcH4di1OW0DeKBjHfwF6JQtloMnUwyFF/9fM9TRyEEXZE4Qhc3x7jnZKiKCXHAA"
   },
+  "ximena-lamadrid-2": {
+    "w": 5795,
+    "h": 3890,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JZwAAW+uzuDNbssaQAAD+8qDdHl4HZBoJ6nmt8MvGtAFCPtMyajQAAAA="
+  },
   "ximena-lamadrid-pic": {
     "w": 4128,
     "h": 6192,
@@ -371,5 +538,29 @@
       2400
     ],
     "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBgCdASoYACQAPtVYo02oJSMiOrmYAQAaiWUAz2Qh38NGpSeN1hFzZ0J1dWvehXqpqBUTT2qQaHQAAP72iB2WHkCkjoVM4OJ7etPZ+ugq+6KUk87YW3Bfo4+yb+SRwMNSFk3rVjycDKQ/JeHH/kTEMiVcypgWRs9AKose3XfQAAAA"
+  },
+  "yany-prado-pic1": {
+    "w": 4128,
+    "h": 6192,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABQBgCdASoYACQAPu1epk2ppSOiNVgIATAdiWYAqSeFArrbwJREq+0JAi/lwPHPgwKMuZ0eMGTmHjxL4AD+8qp/eS30PK09YU7RL86MBLzuM6vh+L/Dy4BMMgG5TH4zISmmecEB5NXh+PRl8y28WUr54lLqaNv/nwtDN8IK5LT8i7jbyHesdiYDskvTamg99YhTj5LK+V7qjoAn7IVUodQAAAA="
+  },
+  "yany-prado-pic2": {
+    "w": 4128,
+    "h": 6192,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "lqip": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADQBgCdASoYACQAPu1iqE4ppaOiNVQIATAdiWgAsR7+u9x8ozi6Ls+BvSWqH550zQgWPZFVyQsGjrHwe2t3fgAA/vd89wbMLkVxISjLIayUya6X59pvb3q7u3AUm3x3d7E4XoOvyPlmM4HqHArNwhBXw2xcU6KZTlihA50/svwPzYbttVZJ23uICgzch25bz1h9JFjJORj7QhIxWH1u/960U8P1dWZ6cKzBplNxQpRfcKMtVouGJ5W9EDR76GjUdAL5wAAA"
   }
 }

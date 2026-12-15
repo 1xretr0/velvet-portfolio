@@ -14,7 +14,7 @@ export const site = {
   url: 'https://ximena-xolalpa.sebasmorandez.workers.dev',
 
   // false → /portfolio/ pages render a "coming soon" notice (noindex, no sitemap entry); true → full portfolio.
-  portfolioLive: false,
+  portfolioLive: true,
 
   name: 'Ximena Xolalpa',
   shortName: 'XX',
